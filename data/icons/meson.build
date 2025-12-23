@@ -1,4 +1,4 @@
 install_subdir(
   'hicolor',
-  install_dir: calendar_datadir / 'icons'
+  install_dir: agenda_datadir / 'icons'
 )

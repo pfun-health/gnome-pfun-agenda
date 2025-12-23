@@ -96,5 +96,5 @@ executable(
        files('main.c'),
           dependencies: libgcal_dep,
                install: true,
-           install_dir: calendar_bindir,
+           install_dir: agenda_bindir,
 )

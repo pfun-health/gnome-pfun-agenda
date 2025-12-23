@@ -3,16 +3,16 @@ subdir('icons')
 enum_headers = files(src_dir / 'gcal-enums.h')
 
 enums_xml = gnome.mkenums(
-  'org.gnome.calendar.enums.xml',
+  'org.pfun.PFunAgenda.enums.xml',
          sources: enum_headers,
         comments: '<!-- @comment@ -->',
            fhead: '<schemalist>',
-           vhead: '  <@type@ id="org.gnome.calendar.@EnumName@">',
+           vhead: '  <@type@ id="org.pfun.PFunAgenda.@EnumName@">',
            vprod: '    <value nick="@valuenick@" value="@valuenum@"/>',
            vtail: '  </@type@>',
            ftail: '</schemalist>',
   install_header: true,
-     install_dir: calendar_schemadir
+     install_dir: agenda_schemadir
 )
 
 # Desktop files
@@ -22,14 +22,14 @@ desktop_conf.set('icon', application_id)
 desktop = i18n.merge_file(
   type: 'desktop',
   input: configure_file(
-    input: files('org.gnome.Calendar.desktop.in.in'),
-    output: 'org.gnome.Calendar.desktop.in',
+    input: files('org.pfun.PFunAgenda.desktop.in.in'),
+    output: 'org.pfun.PFunAgenda.desktop.in',
     configuration: desktop_conf
   ),
   output: '@0@.desktop'.format(application_id),
   po_dir: po_dir,
   install: true,
-  install_dir: calendar_datadir / 'applications'
+  install_dir: agenda_datadir / 'applications'
 )
 
 # GNOME Shell search provider
@@ -38,8 +38,8 @@ search_provider_conf.set('appid', application_id)
 search_provider_conf.set('profile',  profile)
 configure_file(
   configuration: search_provider_conf,
-  input: files('org.gnome.Calendar.search-provider.ini.in'),
-  install_dir: calendar_datadir / 'gnome-shell' / 'search-providers',
+  input: files('org.pfun.PFunAgenda.search-provider.ini.in'),
+  install_dir: agenda_datadir / 'gnome-shell' / 'search-providers',
   output: '@0@.search-provider.ini'.format(application_id)
 )
 
@@ -47,13 +47,13 @@ configure_file(
 schema_conf = configuration_data()
 schema_conf.set('GETTEXT_PACKAGE', meson.project_name())
 
-schema = 'org.gnome.calendar.gschema.xml'
+schema = 'org.pfun.PFunAgenda.gschema.xml'
 
 schema_xml = configure_file(
   input: schema + '.in',
   output: schema,
   install: true,
-  install_dir: calendar_schemadir,
+  install_dir: agenda_schemadir,
   configuration: schema_conf
 )
 
@@ -71,14 +71,14 @@ compiled_schemas = custom_target(
 # DBus service files
 service_conf = configuration_data()
 service_conf.set('appid', application_id)
-service_conf.set('bindir', calendar_bindir)
-service = 'org.gnome.Calendar.service'
+service_conf.set('bindir', agenda_bindir)
+service = 'org.pfun.PFunAgenda.service'
 
 configure_file(
           input: service + '.in',
          output: '@0@.service'.format(application_id),
         install: true,
-    install_dir: calendar_datadir / 'dbus-1' / 'services',
+    install_dir: agenda_datadir / 'dbus-1' / 'services',
   configuration: service_conf
 )
 
