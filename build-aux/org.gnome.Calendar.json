@@ -37,18 +37,18 @@
     ],
     "modules" : [
         {
-            "name": "libgeoclue",
-            "buildsystem": "meson",
+            "name" : "libgeoclue",
+            "buildsystem" : "meson",
             "config-opts" : [
                 "-Denable-backend=false",
                 "-Dlibgeoclue=true",
                 "-Dintrospection=true",
                 "-Dgtk-doc=false"
             ],
-            "sources": [
+            "sources" : [
                 {
                     "type" : "git",
-                    "url": "https://gitlab.freedesktop.org/geoclue/geoclue.git"
+                    "url" : "https://gitlab.freedesktop.org/geoclue/geoclue.git"
                 }
             ]
         },
@@ -117,13 +117,15 @@
             ]
         },
         {
-            "name": "intltool",
-            "cleanup": [ "*" ],
-            "sources": [
+            "name" : "intltool",
+            "cleanup" : [
+                "*"
+            ],
+            "sources" : [
                 {
-                    "type": "archive",
-                    "url": "https://launchpad.net/intltool/trunk/0.51.0/+download/intltool-0.51.0.tar.gz",
-                    "sha256": "67c74d94196b153b774ab9f89b2fa6c6ba79352407037c8c14d5aeb334e959cd"
+                    "type" : "archive",
+                    "url" : "https://launchpad.net/intltool/trunk/0.51.0/+download/intltool-0.51.0.tar.gz",
+                    "sha256" : "67c74d94196b153b774ab9f89b2fa6c6ba79352407037c8c14d5aeb334e959cd"
                 }
             ]
         },
@@ -145,7 +147,9 @@
         },
         {
             "name" : "evolution-data-server",
-            "cleanup": [ "/share/GConf" ],
+            "cleanup" : [
+                "/share/GConf"
+            ],
             "buildsystem" : "cmake-ninja",
             "config-opts" : [
                 "-DENABLE_CANBERRA=OFF",
@@ -175,7 +179,7 @@
         {
             "name" : "gnome-calendar",
             "buildsystem" : "meson",
-            "run-tests": true,
+            "run-tests" : true,
             "sources" : [
                 {
                     "type" : "dir",
@@ -192,8 +196,12 @@
             },
             "config-opts" : [
                 "-Dtracing=true",
-                "-Dprofile=development"
+                "-Dprofile=development",
+                "--libdir=lib"
             ]
         }
-    ]
+    ],
+    "build-options" : {
+        "env" : {        }
+    }
 }
