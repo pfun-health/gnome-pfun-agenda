@@ -1,9 +1,9 @@
 {
-    "app-id" : "org.gnome.Calendar.Devel",
+    "app-id" : "org.gnome.PFunAgenda.Devel",
     "runtime" : "org.gnome.Platform",
     "runtime-version" : "master",
     "sdk" : "org.gnome.Sdk",
-    "command" : "gnome-calendar",
+    "command" : "gnome-pfun-agenda",
     "tags" : [
         "devel"
     ],
@@ -177,7 +177,7 @@
             ]
         },
         {
-            "name" : "gnome-calendar",
+            "name" : "gnome-pfun-agenda",
             "buildsystem" : "meson",
             "run-tests" : true,
             "sources" : [

@@ -1,5 +1,5 @@
 project(
-  'gnome-calendar',
+  'gnome-pfun-agenda',
                'c',
            version: '50.alpha',
            license: 'GPL3+',
@@ -11,22 +11,22 @@ project(
 # Version #
 ###########
 
-calendar_version = meson.project_version()
-version_array = calendar_version.split('.')
-calendar_major_version = version_array[0]
-calendar_minor_version = version_array[1]
+agenda_version = meson.project_version()
+version_array = agenda_version.split('.')
+agenda_major_version = version_array[0]
+agenda_minor_version = version_array[1]
 
 
 #################
 # Default paths #
 #################
 
-calendar_prefix = get_option('prefix')
-calendar_bindir = calendar_prefix / get_option('bindir')
-calendar_localedir = calendar_prefix / get_option('localedir')
-calendar_datadir = calendar_prefix / get_option('datadir')
-calendar_pkgdatadir = calendar_datadir / meson.project_name()
-calendar_schemadir = calendar_datadir / 'glib-2.0' / 'schemas'
+agenda_prefix = get_option('prefix')
+agenda_bindir = agenda_prefix / get_option('bindir')
+agenda_localedir = agenda_prefix / get_option('localedir')
+agenda_datadir = agenda_prefix / get_option('datadir')
+agenda_pkgdatadir = agenda_datadir / meson.project_name()
+agenda_schemadir = agenda_datadir / 'glib-2.0' / 'schemas'
 
 
 ###########
@@ -46,15 +46,15 @@ else
 endif
 
 if profile == ''
-  application_id = 'org.gnome.Calendar'
+  application_id = 'org.pfun.Agenda'
 else
-  application_id = 'org.gnome.Calendar.@0@'.format(profile)
+  application_id = 'org.pfun.Agenda.@0@'.format(profile)
 endif
-calendar_buildtype = get_option('buildtype')
-development_release = calendar_minor_version.startswith('alpha') or \
-                      calendar_minor_version.startswith('beta') or \
-                      calendar_minor_version.startswith('rc')
-calendar_debug = development_release or calendar_buildtype.contains('debug')
+agenda_buildtype = get_option('buildtype')
+development_release = agenda_minor_version.startswith('alpha') or \
+                      agenda_minor_version.startswith('beta') or \
+                      agenda_minor_version.startswith('rc')
+agenda_debug = development_release or agenda_buildtype.contains('debug')
 enable_tracing = get_option('tracing')
 
 cc = meson.get_compiler('c')
@@ -68,12 +68,12 @@ set_defines = [
   ['PACKAGE', meson.project_name()],
   ['PACKAGE_BUGREPORT', package_bugreport],
   ['PACKAGE_NAME', meson.project_name()],
-  ['PACKAGE_STRING', '@0@ @1@'.format(meson.project_name(), calendar_version)],
+  ['PACKAGE_STRING', '@0@ @1@'.format(meson.project_name(), agenda_version)],
   ['PACKAGE_TARNAME', meson.project_name()],
-  ['PACKAGE_URL', 'https://apps.gnome.org/Calendar/'],
-  ['MAJOR_VERSION', calendar_major_version + '.' + '0'],
-  ['PACKAGE_VERSION', calendar_version + rev],
-  ['VERSION', calendar_version + rev],
+  ['PACKAGE_URL', 'https://pfun.one/'],
+  ['MAJOR_VERSION', agenda_major_version + '.' + '0'],
+  ['PACKAGE_VERSION', agenda_version + rev],
+  ['VERSION', agenda_version + rev],
   ['GETTEXT_PACKAGE', meson.project_name()],
   ['PROFILE', profile],
   ['NAME_SUFFIX', name_suffix],
@@ -128,18 +128,18 @@ config_h.set('HAVE_ALTMON', cc.compiles(altmon_src),
 # Compiler flags
 common_flags = [
   '-DHAVE_CONFIG_H',
-  '-DPACKAGE_LOCALE_DIR="@0@"'.format(calendar_localedir),
-  '-DPACKAGE_DATA_DIR="@0@"'.format(calendar_pkgdatadir),
-  '-DUI_DATA_DIR="@0@"'.format(calendar_datadir, 'style'),
+  '-DPACKAGE_LOCALE_DIR="@0@"'.format(agenda_localedir),
+  '-DPACKAGE_DATA_DIR="@0@"'.format(agenda_pkgdatadir),
+  '-DUI_DATA_DIR="@0@"'.format(agenda_datadir, 'style'),
   '-DEDS_DISABLE_DEPRECATED',
   '-DGWEATHER_I_KNOW_THIS_IS_UNSTABLE'
 ]
 
-if calendar_debug
+if agenda_debug
   common_flags += [
     '-DG_DISABLE_CAST_CHECKS'
   ]
-elif calendar_buildtype == 'release'
+elif agenda_buildtype == 'release'
   common_flags += [
     '-DG_DISABLE_ASSERT',
     '-DG_DISABLE_CHECKS',
@@ -199,10 +199,10 @@ configure_file(
 
 summary({
   'Source': meson.global_source_root(),
-  'Prefix': calendar_prefix,
+  'Prefix': agenda_prefix,
 })
 summary({
-  'Debug': calendar_debug,
+  'Debug': agenda_debug,
   'Tracing': enable_tracing,
 }, section: 'Development')
 
